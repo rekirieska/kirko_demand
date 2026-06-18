@@ -1,0 +1,13 @@
+{
+  "kirko_demand.tooltip.requirements": "Требования:",
+  "kirko_demand.message.rejected": "Владелец слишком слаб, воля предмета отторгает его. Требуется уровень %1$s навыка «%2$s».",
+
+  "skill.tyzs_skills.weapon_mastery.displayName": "Владение оружием",
+  "skill.tyzs_skills.weapon_mastery.description": "Повышает эффективность использования оружия и позволяет экипировать высокоуровневые клинки.",
+
+  "skill.tyzs_skills.armor_mastery.displayName": "Владение броней",
+  "skill.tyzs_skills.armor_mastery.description": "Укрепляет тело, позволяя носить тяжелую и прочную броню без ограничений.",
+
+  "skill.tyzs_skills.magic_flow_control.displayName": "Контроль магического потока",
+  "skill.tyzs_skills.magic_flow_control.description": "Повышает вашу устойчивость к магическим искажениям, позволяя использовать артефакты."
+}

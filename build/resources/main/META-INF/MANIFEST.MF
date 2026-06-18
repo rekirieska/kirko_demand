@@ -1,0 +1,7 @@
+Manifest-Version: 1.0
+Specification-Title: kirko_demand
+Specification-Vendor: kirko_demand
+Specification-Version: 1
+Implementation-Title: kirko_demand
+Implementation-Version: 1.1.2
+Implementation-Vendor: kirko_demand

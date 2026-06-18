@@ -1,0 +1,43 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.74'
+}
+
+version = '1.0.0'
+group = 'com.kirko_demand'
+
+neoForge {
+    version = '21.1.65'
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+
+    mods {
+        kirko_demand {
+            sourceSet(project.sourceSets.main)
+        }
+    }
+}
+
+repositories {
+    maven {
+        name = "Modrinth"
+        url = "https://api.modrinth.com/maven"
+    }
+    maven {
+        url = "https://maven.theillusivec4.top/"
+    }
+}
+
+dependencies {
+    // API зависимости для компиляции
+    compileOnly "maven.modrinth:tyzs-skills:6.4.2-neoforge"
+    compileOnly "top.theillusivec4.curios:curios-neoforge:9.5.1+1.21.1"
+}

@@ -1,0 +1,31 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+    modId = "kirko_demand"
+    version = "1.0.0"
+    displayName = "Kirko Demand"
+    description = '''Gates items based on Tyz's Skills.'''
+    authors = "YourName"
+
+[[dependencies.kirko_demand]]
+    modId = "neoforge"
+    type = "required"
+    versionRange = "[21.1.221,)"
+    ordering = "NONE"
+    side = "BOTH"
+
+[[dependencies.kirko_demand]]
+    modId = "minecraft"
+    type = "required"
+    versionRange = "[1.21.1,1.22)"
+    ordering = "NONE"
+    side = "BOTH"
+
+[[dependencies.kirko_demand]]
+    modId = "tyzs_skills"
+    type = "required"
+    versionRange = "[6.1.2,)"
+    ordering = "AFTER"
+    side = "BOTH"

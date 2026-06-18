@@ -1,0 +1,13 @@
+{
+  "kirko_demand.tooltip.requirements": "Requirements:",
+  "kirko_demand.message.rejected": "The owner is too weak, the item's will rejects them. Level %1$s in '%2$s' is required.",
+
+  "skill.tyzs_skills.weapon_mastery.displayName": "Weapon Mastery",
+  "skill.tyzs_skills.weapon_mastery.description": "Increases weapon efficiency and allows you to equip high-level armaments.",
+
+  "skill.tyzs_skills.armor_mastery.displayName": "Armor Mastery",
+  "skill.tyzs_skills.armor_mastery.description": "Fortifies the body, allowing the usage of heavy and durable armor without restrictions.",
+
+  "skill.tyzs_skills.magic_flow_control.displayName": "Magic Flow Control",
+  "skill.tyzs_skills.magic_flow_control.description": "Increases your resistance to magical distortions, allowing the use of artifacts."
+}
