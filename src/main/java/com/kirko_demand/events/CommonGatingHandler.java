@@ -12,8 +12,16 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
+import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
@@ -54,15 +62,85 @@ public class CommonGatingHandler {
             if (current < required) {
                 ItemStack rejectedStack = stack.copy();
                 player.setItemSlot(slot, ItemStack.EMPTY);
-                player.drop(rejectedStack, false);
-                player.inventoryMenu.broadcastChanges();
-                player.inventoryMenu.broadcastChanges();
 
+                if (!moveToRandomFreeSlot(player, rejectedStack)) {
+                    player.drop(rejectedStack, false);
+                }
+
+                player.inventoryMenu.broadcastChanges();
                 sendRejectionMessage(player, required, skillId);
                 return false;
             }
         }
         return true;
+    }
+
+    private static boolean moveToRandomFreeSlot(ServerPlayer player, ItemStack stack) {
+        List<Integer> freeSlots = new ArrayList<>();
+        int selectedSlot = player.getInventory().selected;
+
+
+        for (int i = 0; i < 36; i++) {
+            if (i == selectedSlot) continue;
+            if (player.getInventory().items.get(i).isEmpty()) {
+                freeSlots.add(i);
+            }
+        }
+
+        if (!freeSlots.isEmpty()) {
+            Collections.shuffle(freeSlots);
+            int targetSlot = freeSlots.get(0);
+            player.getInventory().items.set(targetSlot, stack.copy());
+            return true;
+        }
+
+        return false;
+    }
+
+    @SubscribeEvent
+    public static void onAttack(AttackEntityEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            if (hasInsufficientSkills(player, player.getMainHandItem())) {
+                event.setCanceled(true);
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onRightClickItem(PlayerInteractEvent.RightClickItem event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            if (hasInsufficientSkills(player, event.getItemStack())) {
+                event.setCanceled(true);
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            if (hasInsufficientSkills(player, event.getItemStack())) {
+                event.setUseItem(TriState.FALSE);
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onBlockBreak(BlockEvent.BreakEvent event) {
+        if (event.getPlayer() instanceof ServerPlayer player) {
+            if (hasInsufficientSkills(player, player.getMainHandItem())) {
+                event.setCanceled(true);
+            }
+        }
+    }
+
+    private static boolean hasInsufficientSkills(ServerPlayer player, ItemStack stack) {
+        Map<String, Integer> requirements = KirkoDemandHelper.getRequiredSkills(stack);
+        for (Map.Entry<String, Integer> entry : requirements.entrySet()) {
+            if (TyzsSkillsAPI.skills().getSkillLevel(player, entry.getKey()) < entry.getValue()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public static void sendRejectionMessage(ServerPlayer player, int required, String skillId) {
